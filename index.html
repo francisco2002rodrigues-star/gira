@@ -466,7 +466,14 @@ em{font-style:normal;color:var(--blue)}
 .log{display:flex;flex-direction:column;gap:10px;max-height:58vh;min-height:190px;overflow-y:auto;padding:4px}
 .msg{max-width:88%;padding:10px 14px;border-radius:18px;white-space:pre-wrap;font-size:16px}
 .msg.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}
-.msg.ai{align-self:flex-start;background:var(--soft-bg);border-bottom-left-radius:6px}
+.msg.ai{align-self:flex-start;background:var(--soft-bg);border-bottom-left-radius:6px}.msg.wait{display:flex;align-items:center;gap:12px;min-height:30px}
+.msg.wait .wl{width:46px;height:30px;flex:0 0 auto;color:#2C61E1;animation:wspin 1.6s cubic-bezier(.45,0,.2,1) infinite}
+.msg.wait .ws{transition:opacity .25s}.msg.wait .wd::after{content:'';display:inline-block;width:1.2em;text-align:left;animation:wdots 1.2s steps(4) infinite}
+@keyframes wspin{0%{transform:rotate(0)}60%,100%{transform:rotate(360deg)}}
+@keyframes wdots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+.msg .wbar{height:3px;border-radius:3px;background:#dbe5fb;margin-top:8px;overflow:hidden}.msg .wbar i{display:block;height:100%;width:35%;background:#2C61E1;border-radius:3px;animation:wbar 1.4s ease-in-out infinite}
+@keyframes wbar{0%{transform:translateX(-100%)}100%{transform:translateX(290%)}}
+@media(prefers-reduced-motion:reduce){.msg.wait .wl,.msg .wbar i{animation:none}}
 .msg img{display:block;max-width:180px;border-radius:12px;margin-bottom:6px}
 .sugg{display:flex;gap:8px;overflow-x:auto;padding:10px 0}
 .sugg button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--blue);background:#fff;color:var(--blue);font:600 14px Inter,sans-serif;cursor:pointer}
@@ -1120,7 +1127,7 @@ const freeCall=async(msgs)=>{const r=await fetch('https://text.pollinations.ai/o
  return t.replace(/\*\*(.+?)\*\*/g,'$1').replace(/__(.+?)__/g,'$1').replace(/^\s*[-*] /gm,'• ').replace(/^#+\s*/gm,'').trim()};
 /* Gemini através de um intermediário (Google Apps Script do Francisco, que guarda a chave). Vazio = não usar. */
 const GPROXY='https://script.google.com/macros/s/AKfycbxoXaWpy0RxxbD-F2djv51oj6SOnE3kfUm6KbEC3vc5awNYHUxFlfmMrkmovy29HzJK/exec';
-const toJpeg=file=>new Promise((ok,ko)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,1024/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',0.82).split(',')[1])};im.onerror=e=>{URL.revokeObjectURL(u);ko(e)};im.src=u});
+const toJpeg=file=>new Promise((ok,ko)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,800/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',0.78).split(',')[1])};im.onerror=e=>{URL.revokeObjectURL(u);ko(e)};im.src=u});
 const clean=t=>t.replace(/\*\*(.+?)\*\*/g,'$1').replace(/__(.+?)__/g,'$1').replace(/^\s*[-*] /gm,'• ').replace(/^#+\s*/gm,'').trim();
 const gemini=async(msgs,file)=>{const contents=msgs.map((m,i)=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content+(i===0?PT_SYS:'')}]}));
  if(file){contents[contents.length-1].parts.push({inline_data:{mime_type:'image/jpeg',data:await toJpeg(file)}})}
@@ -1150,22 +1157,30 @@ const recog=async(file,onMsg)=>{if(!CLF){onMsg('A preparar o reconhecimento de f
 const useFree=()=>{FREE=true;sample=freeSample;imgOK=false;freeImg=true;$('#off').style.display='none';$('#camL').style.display=''};
 const SYS='És o assistente do site do GIRA, o projeto de reutilização da LIPOR (Venda de Garagem, Rua das Macieiras 780, Ermesinde; quartas e 1.º sábado do mês, 9h-17h). Responde sempre em português de Portugal, com tom simpático e prático, em no máximo 120 palavras. Quando te descreverem ou mostrarem um objeto, diz numa linha o que vês, dá 2 ou 3 ideias concretas para o reaproveitar (com dificuldade e materiais) e termina com uma linha: se não o quiserem, podem levá-lo ao contentor do GIRA num ecocentro, se estiver em boas condições (não aceita colchões, roupa e calçado, computadores nem grandes eletrodomésticos). Se a fotografia não mostrar um objeto, pede outra. Não inventes preços, horários nem contactos além destes. Sem listas longas nem emojis.';
 const add=(t,who,img)=>{const d=document.createElement('div');d.className='msg '+who;if(img){const i=document.createElement('img');i.src=img;i.alt='Fotografia enviada';d.appendChild(i)}if(t)d.appendChild(document.createTextNode(t));log.appendChild(d);log.scrollTop=log.scrollHeight;return d};
+const RMQ=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+const waitAnim=(out,foto)=>{const F=foto?['A olhar para a fotografia','A perceber que peça é','A procurar ideias para lhe dar a volta','A juntar materiais e passos','Quase pronto']:['A pensar','A procurar ideias para lhe dar a volta','A juntar materiais e passos','Quase pronto'];
+ let i=0,on=true,fixed=false;out.classList.add('wait');out.innerHTML='<svg class="wl" viewBox="0 0 553 417" aria-hidden="true"><use href="#mark"/></svg><div><span class="ws wd"></span><div class="wbar"><i></i></div></div>';
+ const sp=out.querySelector('.ws');const set=(t,dots)=>{sp.textContent=t;sp.classList.toggle('wd',!!dots)};set(F[0],true);
+ const iv=setInterval(()=>{if(!on||fixed)return;i=Math.min(i+1,F.length-1);sp.style.opacity=0;setTimeout(()=>{set(F[i],true);sp.style.opacity=1},250)},2600);
+ return{say:(t)=>{if(!on)return;fixed=true;set(t.replace(/…$/,''),/…$/.test(t))},free:()=>{fixed=false},stop:()=>{if(!on)return;on=false;clearInterval(iv);out.classList.remove('wait');out.textContent=''}}};
+const typeOut=(out,t)=>new Promise(ok=>{if(RMQ.matches||t.length<40){out.textContent=t;ok();return}
+ let n=0;const step=Math.max(3,Math.ceil(t.length/70));const iv=setInterval(()=>{n+=step;out.textContent=t.slice(0,n);log.scrollTop=log.scrollHeight;if(n>=t.length){clearInterval(iv);out.textContent=t;ok()}},16)});
 async function ask(text,file){
  if(busy||(!text.trim()&&!file))return;
  if(!sample){$('#off').style.display='block';return}
  busy=true;let url=null;if(file)url=URL.createObjectURL(file);
  add(text,'me',url);let q=text.trim()||'O que posso fazer com isto?';
- const out=add('A pensar…','ai');
- if(file&&FREE&&!GPROXY){try{const L=await recog(file,m=>{out.textContent=m});const top=L[0];
-   const nome=top.pt||top.en;out.textContent='Parece-me '+(top.pt?'um objeto do tipo «'+top.pt+'»':'«'+top.en+'»')+'. A pensar em ideias…';
+ const out=add('','ai');const W=waitAnim(out,!!file);
+ if(file&&FREE&&!GPROXY){try{const L=await recog(file,m=>W.say(m));const top=L[0];
+   const nome=top.pt||top.en;W.say('Parece-me '+(top.pt?'um objeto do tipo «'+top.pt+'»':'«'+top.en+'»')+'. A pensar em ideias…');
    q='[Fotografia analisada no telemóvel. Etiquetas automáticas, em inglês, com a confiança: '+L.map(x=>x.en+(x.pt?' ('+x.pt+')':'')+' '+x.p+'%').join('; ')+'. Podem falhar: se a confiança for baixa, diz qual achas mais provável e pede para confirmar.] '+(text.trim()||'O que posso fazer com isto?');
    text=(text.trim()+' '+nome).trim()}
-  catch(e){out.textContent='Não consegui ver a fotografia neste telemóvel. Escreve o que é o objeto, por exemplo «cadeira de madeira».';busy=false;return}}
+  catch(e){W.stop();out.textContent='Não consegui ver a fotografia neste telemóvel. Escreve o que é o objeto, por exemplo «cadeira de madeira».';busy=false;return}}
  hist.push({role:'user',content:q});
  const msgs=[{role:'user',content:SYS+'\n\nPergunta: '+hist[0].content},...hist.slice(1)];
- let opts=null;try{opts={cache:false,modelTier:'quick',onText:({text})=>{out.textContent=text;log.scrollTop=log.scrollHeight},onWait:s=>{out.textContent='Há muita gente a perguntar ao mesmo tempo. A tua resposta chega dentro de '+s+' s…'},onMsg:m=>{out.textContent=m},gfile:FREE&&GPROXY?file:null};if(file&&imgOK)opts.images=[file];
-  const r=await sample(msgs,opts);out.textContent=r.text;hist.push({role:'assistant',content:r.text})}
- catch(e){hist.pop();
+ let opts=null;try{opts={cache:false,modelTier:'quick',onText:({text})=>{W.stop();out.textContent=text;log.scrollTop=log.scrollHeight},onWait:s=>{W.say('Há muita gente a perguntar ao mesmo tempo. A tua resposta chega dentro de '+s+' s')},onMsg:m=>W.say(m),gfile:FREE&&GPROXY?file:null};if(file&&imgOK)opts.images=[file];
+  const r=await sample(msgs,opts);const ja=!out.classList.contains('wait');W.stop();if(ja)out.textContent=r.text;else await typeOut(out,r.text);hist.push({role:'assistant',content:r.text})}
+ catch(e){hist.pop();W.stop();
   if(FREE){out.textContent=fromMural(text||(opts&&opts.label)||q)}
   else{out.textContent=e&&e.code==='rate_limited'?'Muitas perguntas ao mesmo tempo. Tenta de novo daqui a um minuto.':'Não consegui responder agora.';if(e&&e.code==='not_granted')$('#off').style.display='block'}}
  log.scrollTop=log.scrollHeight;busy=false;
