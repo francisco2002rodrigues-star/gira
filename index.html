@@ -1118,7 +1118,20 @@ const freeCall=async(msgs)=>{const r=await fetch('https://text.pollinations.ai/o
  if(r.status===402||r.status===429){let w=45;try{const j=await r.json();const m=/(\d+)\s*s/.exec(j&&j.error&&j.error.message||'');if(m)w=+m[1]}catch(e){}const e=new Error('limite');e.code='rate_limited';e.wait=w;throw e}
  if(!r.ok)throw new Error('erro '+r.status);const j=await r.json();const t=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;if(!t)throw new Error('vazio');
  return t.replace(/\*\*(.+?)\*\*/g,'$1').replace(/__(.+?)__/g,'$1').replace(/^\s*[-*] /gm,'• ').replace(/^#+\s*/gm,'').trim()};
-const freeSample=async(msgs,opts)=>{msgs=msgs.map((m,i)=>i===0?{role:m.role,content:m.content.replace('Quando te descreverem ou mostrarem um objeto, diz numa linha o que vês','Quando te descreverem um objeto (ou o nome que o telemóvel reconheceu numa fotografia), confirma numa linha de que objeto se trata')+PT_SYS}:m);
+/* Gemini através de um intermediário (Google Apps Script do Francisco, que guarda a chave). Vazio = não usar. */
+const GPROXY='https://script.google.com/macros/s/AKfycbxoXaWpy0RxxbD-F2djv51oj6SOnE3kfUm6KbEC3vc5awNYHUxFlfmMrkmovy29HzJK/exec';
+const toJpeg=file=>new Promise((ok,ko)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,1024/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',0.82).split(',')[1])};im.onerror=e=>{URL.revokeObjectURL(u);ko(e)};im.src=u});
+const clean=t=>t.replace(/\*\*(.+?)\*\*/g,'$1').replace(/__(.+?)__/g,'$1').replace(/^\s*[-*] /gm,'• ').replace(/^#+\s*/gm,'').trim();
+const gemini=async(msgs,file)=>{const contents=msgs.map((m,i)=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content+(i===0?PT_SYS:'')}]}));
+ if(file){contents[contents.length-1].parts.push({inline_data:{mime_type:'image/jpeg',data:await toJpeg(file)}})}
+ const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),25000);
+ try{const r=await fetch(GPROXY,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({contents}),signal:ctl.signal});const j=await r.json();
+  if(j&&j.text)return clean(j.text);const e=new Error('gemini '+(j&&j.error));e.code=j&&j.error===429?'rate_limited':'gemini';throw e}finally{clearTimeout(to)}};
+const freeSample=async(msgs,opts)=>{opts=opts||{};
+ if(GPROXY){try{return{text:await gemini(msgs,opts.gfile)}}catch(e){console.warn('Gemini indisponível, a usar a alternativa',e)}
+  if(opts.gfile){const L=await recog(opts.gfile,opts.onMsg||(()=>{}));const top=L[0];opts.label=top.pt||top.en;opts.onMsg&&opts.onMsg('Parece-me '+(top.pt?'um objeto do tipo «'+top.pt+'»':'«'+top.en+'»')+'. A pensar em ideias…');
+   const last=msgs[msgs.length-1];msgs=msgs.slice(0,-1).concat([{role:last.role,content:'[Fotografia analisada no telemóvel. Etiquetas automáticas, em inglês, com a confiança: '+L.map(x=>x.en+(x.pt?' ('+x.pt+')':'')+' '+x.p+'%').join('; ')+'. Podem falhar: se a confiança for baixa, diz qual achas mais provável e pede para confirmar.] '+last.content}])}}
+ msgs=msgs.map((m,i)=>i===0?{role:m.role,content:m.content.replace('Quando te descreverem ou mostrarem um objeto, diz numa linha o que vês','Quando te descreverem um objeto (ou o nome que o telemóvel reconheceu numa fotografia), confirma numa linha de que objeto se trata')+PT_SYS}:m);
  for(let k=0;k<2;k++){try{return{text:await freeCall(msgs)}}catch(e){
   if(e.code==='rate_limited'&&k===0&&e.wait<=60){for(let s=e.wait+1;s>0;s--){opts&&opts.onWait&&opts.onWait(s);await sleep(1000)}continue}
   throw e}}};
@@ -1143,17 +1156,17 @@ async function ask(text,file){
  busy=true;let url=null;if(file)url=URL.createObjectURL(file);
  add(text,'me',url);let q=text.trim()||'O que posso fazer com isto?';
  const out=add('A pensar…','ai');
- if(file&&FREE){try{const L=await recog(file,m=>{out.textContent=m});const top=L[0];
+ if(file&&FREE&&!GPROXY){try{const L=await recog(file,m=>{out.textContent=m});const top=L[0];
    const nome=top.pt||top.en;out.textContent='Parece-me '+(top.pt?'um objeto do tipo «'+top.pt+'»':'«'+top.en+'»')+'. A pensar em ideias…';
    q='[Fotografia analisada no telemóvel. Etiquetas automáticas, em inglês, com a confiança: '+L.map(x=>x.en+(x.pt?' ('+x.pt+')':'')+' '+x.p+'%').join('; ')+'. Podem falhar: se a confiança for baixa, diz qual achas mais provável e pede para confirmar.] '+(text.trim()||'O que posso fazer com isto?');
    text=(text.trim()+' '+nome).trim()}
   catch(e){out.textContent='Não consegui ver a fotografia neste telemóvel. Escreve o que é o objeto, por exemplo «cadeira de madeira».';busy=false;return}}
  hist.push({role:'user',content:q});
  const msgs=[{role:'user',content:SYS+'\n\nPergunta: '+hist[0].content},...hist.slice(1)];
- try{const opts={cache:false,modelTier:'quick',onText:({text})=>{out.textContent=text;log.scrollTop=log.scrollHeight},onWait:s=>{out.textContent='Há muita gente a perguntar ao mesmo tempo. A tua resposta chega dentro de '+s+' s…'}};if(file&&imgOK)opts.images=[file];
+ let opts=null;try{opts={cache:false,modelTier:'quick',onText:({text})=>{out.textContent=text;log.scrollTop=log.scrollHeight},onWait:s=>{out.textContent='Há muita gente a perguntar ao mesmo tempo. A tua resposta chega dentro de '+s+' s…'},onMsg:m=>{out.textContent=m},gfile:FREE&&GPROXY?file:null};if(file&&imgOK)opts.images=[file];
   const r=await sample(msgs,opts);out.textContent=r.text;hist.push({role:'assistant',content:r.text})}
  catch(e){hist.pop();
-  if(FREE){out.textContent=fromMural(text||q)}
+  if(FREE){out.textContent=fromMural(text||(opts&&opts.label)||q)}
   else{out.textContent=e&&e.code==='rate_limited'?'Muitas perguntas ao mesmo tempo. Tenta de novo daqui a um minuto.':'Não consegui responder agora.';if(e&&e.code==='not_granted')$('#off').style.display='block'}}
  log.scrollTop=log.scrollHeight;busy=false;
 }
