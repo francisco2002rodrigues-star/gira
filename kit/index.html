@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit GIRA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* VOICE: uma carta de três estudantes à equipa da venda; frases simples, por vocês, sem pressa nem prazos.
+   IDEA: uma caixa de achados entregue em mão: abre-se e tira-se o que fizer falta.
+   PICTURE: a fotografia da placa de mesa, como uma polaroide, ao lado da carta, com a poltrona desenhada à mão e o contorno tracejado da próxima vida.
+   COLOUR and TYPE: tudo em azul GIRA #2C61E1 com letra branca; Patrick Hand nos títulos e na assinatura, Inter no texto.
+   LAYOUT: carta à esquerda e fotografia à direita; depois secções simples, sem números nem filtros. */
+:root{color-scheme:dark;--blue:#2C61E1;--deep:#2152C7;--soft:#EEF2FE;--line:rgba(255,255,255,.3);--panel:rgba(255,255,255,.08)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;background:var(--blue)}
+body{margin:0;background:var(--blue);color:#fff;font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Patrick Hand',cursive;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(40px,5vw,56px)}
+h3{font-size:27px}
+a{color:#fff;text-underline-offset:3px}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #FFE08A;outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(48px,7vw,88px) 0 0}
+.lead{max-width:62ch;margin:12px 0 0;color:var(--soft)}
+.small{font-size:15px;color:var(--soft);max-width:70ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* barra de cima */
+.top{position:sticky;top:0;z-index:20;background:var(--blue);border-bottom:1.5px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;flex:none}
+.brand img{height:42px;width:auto}
+.brand b{font-family:'Patrick Hand',cursive;font-weight:400;font-size:26px}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px}
+.nav a:hover{background:var(--panel)}
+
+/* carta */
+.letter .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:start;padding-top:clamp(36px,6vw,72px)}
+.letter h1{font-size:clamp(46px,6.2vw,76px);line-height:.98;margin-bottom:22px}
+.letter p{margin:0 0 14px;max-width:60ch;font-size:18px}
+.letter .sign{font-family:'Patrick Hand',cursive;font-size:32px;line-height:1.15;margin-top:24px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid #fff;background:#fff;color:var(--blue);font-weight:600;text-decoration:none;cursor:pointer}
+.btn.line{background:transparent;color:#fff}
+.btn svg{width:18px;height:18px}
+.pic{position:relative;padding-top:12px}
+.polaroid{margin:0;background:#fff;padding:12px 12px 14px;border-radius:6px;transform:rotate(2.5deg);box-shadow:0 26px 50px -22px rgba(8,20,60,.65);animation:settle 1s .2s cubic-bezier(.2,.7,.3,1) both;max-width:440px;margin-left:auto}
+.polaroid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px}
+@keyframes settle{from{opacity:0;transform:translateY(30px) rotate(9deg)}}
+.cap{display:flex;align-items:flex-start;gap:8px;justify-content:flex-end;font-family:'Patrick Hand',cursive;font-size:25px;line-height:1.1;margin-top:16px;transform:rotate(-2deg)}
+.cap svg{width:54px;height:40px;flex:none}
+.doodle{position:absolute;left:-30px;bottom:-96px;width:160px;height:auto;color:#fff;opacity:.95;pointer-events:none}
+
+/* logótipo */
+.logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.logo{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+.logo .sw{display:grid;place-items:center;height:128px;padding:14px;background:#fff}
+.logo .sw.azul{background:var(--deep)}
+.logo .sw img{max-height:96px;max-width:80%;width:auto;height:auto}
+.logo .lb{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;font-size:15px}
+.logo .lb span{display:flex;gap:12px}
+.colors{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.color{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border:1.5px solid var(--line);border-radius:999px;background:var(--panel)}
+.color i{width:38px;height:38px;border-radius:50%;border:2px solid #fff;flex:none}
+.color b{font-weight:600}
+.color button{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-size:14px}
+
+/* peças */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.pc{border:1.5px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel);display:flex;flex-direction:column}
+.pc.wide{grid-column:span 2}
+.shots{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px;background:rgba(10,30,90,.18);min-height:252px;align-items:center}
+.shots.one{justify-content:center}
+.shot{flex:none;scroll-snap-align:start;border:0;padding:0;background:none;cursor:zoom-in}
+.shot img{height:220px;width:auto;border-radius:8px;box-shadow:0 10px 22px -12px rgba(0,0,0,.6);background:#fff}
+.pc.wide .shot img{height:300px}
+.pb{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.pb p{margin:6px 0 0;font-size:15.5px;color:var(--soft);flex:1}
+.pb .m{font-size:13px;opacity:.85;margin-top:2px;flex:none}
+.files{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-size:15px}
+.files a{display:inline-flex;align-items:center;gap:6px;min-height:36px;font-weight:600}
+.files svg{width:16px;height:16px;flex:none}
+
+/* ideias */
+.groups{columns:2;column-gap:56px;margin-top:30px}
+.group{break-inside:avoid;margin:0 0 34px}
+.group h3{font-size:32px;margin-bottom:8px}
+.group ul{list-style:none;margin:0;padding:0}
+.group li{position:relative;padding:8px 0 8px 30px;border-top:1px dashed var(--line)}
+.group li::before{content:'';position:absolute;left:2px;top:17px;width:12px;height:12px;border:2px solid #fff;border-radius:50%}
+.group li b{display:block;font-weight:600}
+.group li span{display:block;color:var(--soft);font-size:16px}
+
+/* textos */
+.texts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.tx{border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--panel);display:flex;flex-direction:column}
+.tx blockquote{margin:10px 0 0;padding:2px 0 2px 16px;border-left:3px solid #fff;white-space:pre-line;font-size:16px;flex:1}
+.tx .tn{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-top:14px;font-size:14px;color:var(--soft)}
+.copy{min-height:40px;padding:0 18px;border-radius:999px;border:0;background:#fff;color:var(--blue);font-weight:600;cursor:pointer}
+
+/* rodapé */
+footer{margin-top:clamp(56px,8vw,96px);border-top:1.5px solid var(--line);padding:40px 0 56px}
+footer .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start}
+footer img{height:80px;width:auto}
+footer p{margin:0 0 10px;max-width:78ch;font-size:15px;color:var(--soft)}
+footer .thanks{font-family:'Patrick Hand',cursive;font-size:26px;color:#fff;line-height:1.2}
+
+/* ver em grande */
+dialog{border:0;padding:0;background:transparent;max-width:min(94vw,1100px);max-height:94vh;overflow:visible}
+dialog::backdrop{background:rgba(8,18,50,.85)}
+.lbx{background:var(--deep);color:#fff;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;max-height:94vh;border:1.5px solid var(--line)}
+.lbx img{max-height:calc(94vh - 110px);width:auto;max-width:100%;margin:0 auto;border-radius:10px;object-fit:contain;background:#fff}
+.lbx .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.lbx .x{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-weight:600}
+.toast{position:fixed;left:50%;bottom:22px;translate:-50% 20px;opacity:0;background:#fff;color:var(--blue);padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;z-index:60;pointer-events:none;transition:opacity .2s,translate .2s;max-width:90vw;text-align:center}
+.toast.on{opacity:1;translate:-50% 0}
+
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.logos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.letter .wrap{grid-template-columns:1fr}.polaroid{margin:0 auto;max-width:380px}.doodle{display:none}.groups{columns:1}.texts{grid-template-columns:1fr}.brand b{display:none}}
+@media (max-width:600px){
+ .top .wrap{flex-wrap:wrap;gap:0;padding-top:6px}.brand img{height:36px}.nav{margin-left:0;width:100%;padding-bottom:4px}
+ .grid,.logos{grid-template-columns:1fr}.pc.wide{grid-column:auto}.shot img,.pc.wide .shot img{height:200px}
+ .letter p{font-size:17px}footer .wrap{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.polaroid{animation:none}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="#inicio" aria-label="Kit GIRA, início"><img src="Logotipo/gira_logo_branco.svg" alt="GIRA, venda de garagem LIPOR"><b>Kit</b></a>
+  <nav class="nav" aria-label="Secções"><a href="#logotipo">O logótipo</a><a href="#redes">Para as redes</a><a href="#imprimir">Para imprimir</a><a href="#ideias">Ideias</a><a href="#textos">Textos</a></nav>
+ </div>
+</header>
+
+<main>
+<section class="letter" id="inicio">
+ <div class="wrap">
+  <div>
+   <h1>Para a equipa da Venda de Garagem</h1>
+   <p>Olá! Somos o Francisco, a Ana e o Pedro, do mestrado do ISAG, e passámos as últimas semanas a pensar na Venda de Garagem.</p>
+   <p>Juntámos o logótipo, imagens para as redes, peças para imprimir, ideias e alguns textos já escritos. Não é um plano para cumprir. Usem o que vos fizer jeito, mudem o que quiserem e deixem de lado o resto.</p>
+   <p class="sign">Francisco, Ana e Pedro</p>
+   <div class="btns"><a class="btn" href="https://francisco2002rodrigues-star.github.io/gira/">Site do GIRA</a><a class="btn line" href="https://chat.whatsapp.com/JEQiAAOHb7LH2Ei0hFtunX">Comunidade</a></div>
+  </div>
+  <div class="pic">
+   <figure class="polaroid"><img src="p/Placa_mesa_comunidade_maqueta.jpg" alt="Placa de mesa da caixa: display de acrílico azul com base de madeira, com a frase o que é giro volta a girar e dois QR, para a comunidade de WhatsApp e para o site do GIRA"></figure>
+   <div class="cap" aria-hidden="true"><svg viewBox="0 0 54 40" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M50 34C36 33 22 26 14 9M8 17l6-9 9 5"/></svg><span>a placa para a mesa da caixa</span></div>
+   <svg class="doodle" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-60 -60 520 520"><defs><filter id="kitp" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7.333333333333333" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#kitp)"><g transform="translate(30,0) rotate(12,200,200)"><path d="M147.3,58.3 L136.2,60.5 L120.8,67.8 L112.0,75.0 L104.8,83.8 L99.4,93.8 L95.3,110.3 L95.0,162.0 L83.8,162.6 L77.8,164.4 L72.2,167.4 L67.4,171.4 L63.4,176.2 L60.4,181.8 L58.6,187.8 L58.0,262.0 L58.6,268.2 L60.4,274.2 L63.4,279.8 L67.4,284.6 L72.2,288.6 L78.2,291.7 L78.2,304.3 L80.0,308.7 L82.4,311.3 L88.8,313.9 L107.2,314.0 L92.8,368.1 L93.1,372.9 L95.4,376.0 L99.0,377.4 L102.9,376.9 L106.5,373.7 L122.7,314.0 L277.3,314.0 L293.1,372.9 L297.1,376.9 L302.9,376.9 L306.5,373.8 L307.4,369.0 L292.8,314.0 L311.2,313.9 L317.6,311.3 L320.0,308.7 L321.8,304.3 L321.8,291.7 L327.8,288.6 L332.6,284.6 L336.6,279.8 L339.6,274.2 L341.4,268.2 L342.0,262.0 L342.0,194.0 L340.6,184.7 L338.2,178.9 L334.7,173.7 L330.3,169.3 L325.1,165.8 L319.3,163.4 L313.1,162.2 L305.0,162.0 L304.7,110.3 L302.5,99.2 L298.2,88.7 L291.8,79.2 L279.2,67.8 L269.2,62.4 L258.3,59.1 L247.0,58.0 Z" fill="none" stroke="#FFFFFF" stroke-width="4.27" stroke-dasharray="14.7 12.0" stroke-linejoin="round" stroke-linecap="round"/></g><path d="M247.0,58.0 L153.0,58.0 L141.7,59.1 L130.8,62.4 L120.8,67.8 L116.2,71.2 L108.2,79.2 L101.8,88.7 L99.4,93.8 L96.1,104.7 L95.3,110.3 L95.3,183.7 L97.5,194.8 L101.8,205.3 L108.2,214.8 L116.2,222.8 L120.8,226.2 L130.8,231.6 L136.2,233.5 L147.3,235.7 L247.0,236.0 L258.3,234.9 L269.2,231.6 L279.2,226.2 L288.0,219.0 L291.8,214.8 L295.2,210.2 L300.6,200.2 L302.5,194.8 L304.7,183.7 L305.0,116.0 L303.9,104.7 L302.5,99.2 L300.6,93.8 L295.2,83.8 L288.0,75.0 L279.2,67.8 L269.2,62.4 L263.8,60.5 L258.3,59.1 Z" fill="none" fill-rule="evenodd" stroke="#FFFFFF" stroke-width="5.87" stroke-linejoin="round"/><path d="M98.0,162.0 L83.8,162.6 L77.8,164.4 L72.2,167.4 L67.4,171.4 L63.4,176.2 L60.4,181.8 L58.2,190.9 L58.0,262.0 L59.4,271.3 L63.4,279.8 L69.7,286.7 L77.8,291.6 L86.9,293.8 L98.0,294.0 L104.2,293.4 L110.2,291.6 L115.8,288.6 L120.6,284.6 L126.2,277.1 L128.6,271.3 L129.8,265.1 L130.0,194.0 L128.6,184.7 L124.6,176.2 L118.3,169.3 L110.2,164.4 L104.2,162.6 Z" fill="none" fill-rule="evenodd" stroke="#FFFFFF" stroke-width="5.87" stroke-linejoin="round"/><path d="M310.0,162.0 L295.8,162.6 L289.8,164.4 L284.2,167.4 L279.4,171.4 L273.8,178.9 L271.4,184.7 L270.2,190.9 L270.0,262.0 L271.4,271.3 L275.4,279.8 L281.7,286.7 L289.8,291.6 L298.9,293.8 L310.0,294.0 L316.2,293.4 L322.2,291.6 L327.8,288.6 L332.6,284.6 L338.2,277.1 L340.6,271.3 L341.8,265.1 L342.0,194.0 L340.6,184.7 L338.2,178.9 L334.7,173.7 L327.8,167.4 L319.3,163.4 Z" fill="none" fill-rule="evenodd" stroke="#FFFFFF" stroke-width="5.87" stroke-linejoin="round"/><path d="M264.0,204.0 L136.0,204.0 L128.3,205.5 L124.9,207.4 L120.5,211.3 L117.5,216.3 L116.4,220.1 L116.0,252.0 L117.5,259.7 L119.4,263.1 L123.3,267.5 L128.3,270.5 L134.0,271.9 L264.0,272.0 L271.7,270.5 L276.7,267.5 L279.5,264.7 L283.1,257.8 L284.0,252.0 L283.9,222.0 L282.5,216.3 L278.1,209.9 L271.7,205.5 Z" fill="none" fill-rule="evenodd" stroke="#FFFFFF" stroke-width="5.87" stroke-linejoin="round"/><path d="M310.0,282.0 L88.8,282.1 L83.3,284.0 L79.4,288.3 L78.1,292.8 L78.1,303.2 L79.4,307.7 L82.4,311.3 L85.4,313.1 L90.0,314.0 L311.2,313.9 L316.7,312.0 L320.6,307.7 L321.9,303.2 L322.0,294.0 L321.1,289.4 L318.5,285.5 L314.6,282.9 Z" fill="none" fill-rule="evenodd" stroke="#FFFFFF" stroke-width="5.87" stroke-linejoin="round"/><path d="M92.8,368.1 L93.1,372.9 L94.7,375.3 L97.1,376.9 L100.0,377.5 L102.9,376.9 L105.3,375.3 L106.9,372.9 L123.4,311.0 L122.5,306.2 L118.9,303.1 L116.0,302.5 L113.1,303.1 L110.7,304.7 L109.1,307.1 Z" fill="none" fill-rule="evenodd" stroke="#FFFFFF" stroke-width="5.87" stroke-linejoin="round"/><path d="M292.8,371.9 L294.0,374.6 L296.2,376.5 L301.0,377.4 L303.7,376.5 L305.9,374.6 L307.2,371.9 L307.4,369.0 L290.9,307.1 L287.8,303.5 L283.0,302.6 L280.3,303.5 L278.1,305.4 L276.8,308.1 L276.6,311.0 Z" fill="none" fill-rule="evenodd" stroke="#FFFFFF" stroke-width="5.87" stroke-linejoin="round"/><path d="M165.0,92.0 L165.0,196.0" fill="none" stroke="#FFFFFF" stroke-width="5.87" stroke-linecap="round"/><path d="M200.0,86.0 L200.0,196.0" fill="none" stroke="#FFFFFF" stroke-width="5.87" stroke-linecap="round"/><path d="M235.0,92.0 L235.0,196.0" fill="none" stroke="#FFFFFF" stroke-width="5.87" stroke-linecap="round"/></g></svg>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="logotipo">
+ <div class="wrap">
+  <h2>O logótipo</h2>
+  <p class="lead">A palavra gira, rodeada por uma seta que dá a volta, com uma etiqueta de preço no ponto do i. É bonita e dá a volta, como as peças da venda. Em SVG para imprimir e em PNG para o resto.</p>
+  <div class="logos" id="logos"></div>
+  <p class="small" style="margin-top:18px">Fica melhor com «venda de garagem · lipor» por perto, porque GIRA também é o nome das bicicletas de Lisboa. Em tamanhos pequenos, o símbolo chega.</p>
+  <div class="colors" id="colors"></div>
+  <p class="small" style="margin-top:14px">Letra: Patrick Hand nos títulos e Inter no texto, as duas gratuitas no Google Fonts.</p>
+ </div>
+</section>
+
+<section class="band" id="redes">
+ <div class="wrap">
+  <h2>Para as redes</h2>
+  <p class="lead">Nas medidas de cada rede. Os desenhos fazem de molde: troca-se pela fotografia da peça e o resto fica.</p>
+  <div class="grid" id="g-redes"></div>
+ </div>
+</section>
+
+<section class="band" id="imprimir">
+ <div class="wrap">
+  <h2>Para imprimir</h2>
+  <p class="lead">Para a caixa, os ecocentros e os contentores de rua. Os QR já levam ao sítio certo.</p>
+  <div class="grid" id="g-venda"></div>
+ </div>
+</section>
+
+<section class="band" id="ideias">
+ <div class="wrap">
+  <h2>Caixa de ideias</h2>
+  <p class="lead">Ideias que fomos tendo pelo caminho. Não têm ordem nem prazo: pega-se nelas quando apetecer.</p>
+  <div class="groups" id="groups"></div>
+ </div>
+</section>
+
+<section class="band" id="textos">
+ <div class="wrap">
+  <h2>Textos já escritos</h2>
+  <p class="lead">Para não ter de começar do zero. Onde há [parênteses retos], preenche-se.</p>
+  <div class="texts" id="texts"></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <img src="Logotipo/gira_logo_branco.svg" alt="GIRA, venda de garagem LIPOR">
+  <div>
+   <p class="thanks">Feito com carinho, para quem faz a venda acontecer.</p>
+   <p>Francisco Rodrigues, Ana Sofia Silva e Pedro Morais, mestrado em Direção Comercial e Marketing do ISAG, dezembro de 2026.</p>
+   <p><a href="https://francisco2002rodrigues-star.github.io/gira/">Site do GIRA</a> · <a href="https://chat.whatsapp.com/JEQiAAOHb7LH2Ei0hFtunX">Comunidade de WhatsApp</a> · <a href="https://claude.ai/artifact/HgqhoEwyg9UMd4WN9HeFP7">Apresentação</a></p>
+   <p>Os perfis @gira.lipor ainda não existem e a comunidade é de demonstração. As fotografias de objetos nas maquetas são do Unsplash e os preços são exemplos. Não é um site oficial da LIPOR.</p>
+  </div>
+ </div>
+</footer>
+
+<dialog id="lb" aria-label="Ver em grande"><div class="lbx"><div class="bar"><b id="lbT"></b><div class="files" style="margin:0"><a id="lbD" href="#" data-name="">Descarregar</a><button class="x" type="button" id="lbX">Fechar</button></div></div><img id="lbI" alt=""></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script id="data" type="application/json">{"ideias": [["Pesquisa e Maps", [["Horário certo no Google Maps", "Tirar o sábado do horário semanal e marcar cada primeiro sábado como horário especial. Ligar a ficha à página da venda, juntar categorias de segunda mão e mobiliário usado e fotografias recentes."], ["Página permanente da venda", "Fazer de /pt/agenda/venda-de-garagem/ a página de sempre e redirecionar para ela as 94 páginas das edições passadas. Se não for possível, cada página antiga liga para a permanente."], ["Quatro respostas no topo da página", "Quando abre? Onde fica? Posso ir sem carro? Pode fechar mais cedo? Com um título até 60 caracteres e uma descrição para os resultados de pesquisa."], ["Metadados para o Google e a IA", "Título, descrição e Open Graph em cada página, e dados estruturados Schema.org com o local, o horário (o 1.º sábado como dia especial), cada venda como evento e as perguntas frequentes. No robots.txt, deixar entrar o Googlebot, o Bingbot e o OAI-SearchBot, o da pesquisa do ChatGPT. O protótipo do site já tem os metadados."], ["Vídeo do caminho sem carro", "Comboio de Campanhã até Águas Santas/Palmilheira (8 minutos) e cerca de 26 minutos a pé. Fixar no perfil e na página."], ["Horário especial e críticas, todos os meses", "Marcar o horário especial do sábado seguinte e responder às críticas novas na ficha."]]], ["Redes sociais", [["Perfis próprios @gira.lipor", "Instagram e TikTok próprios, com bio, destaques e o link do site. As primeiras publicações saem em colaboração com a LIPOR, para não começar do zero."], ["Objeto Mistério", "Story à terça às 10h com a peça especial desfocada e uma sondagem: o que é e quanto vai custar amanhã."], ["Drop de Terça", "Na segunda, ao preparar a sala, fotografar a peça especial e cinco a oito peças com o preço à vista. Na terça às 18h30, a revelação num carrossel ou Reel, com morada e horário; a mesma montra no Facebook e nos Comunicados."], ["Reposição de quarta", "Story ao meio-dia com as peças repostas."], ["Vídeo da triagem e da higienização", "Um vídeo curto por mês com o trabalho por trás de cada peça, para afastar a ideia de «lixo». Usa o mote da LIPOR, «Do lixo ao luxo»."], ["Caixa surpresa", "Giveaway mensal no Instagram: para concorrer, seguir o @gira.lipor e identificar dois amigos no post. A caixa levanta-se na venda, com regulamento na bio. Mede-se pelos seguidores que continuam um mês depois."], ["Republicar os #achadoGIRA", "Republicar, com autorização, as fotografias de quem comprou, sobretudo os antes e depois."]]], ["Sábados temáticos", [["Sábado Casa Nova", "Loiça, arrumação e pequenos móveis, para quem começa o ano com a casa arrumada. A reserva de artigos começa em meados de dezembro."], ["Sábado Quarto por 45 €", "Secretárias, candeeiros e cadeiras para os estudantes do segundo semestre. Depende de os preços reais permitirem montar um quarto por menos de 45 €."], ["Sábado Varanda e jardim", "Mobiliário de exterior e vasos."], ["Sábado Do lixo ao luxo", "Peças para restaurar, com a segunda vaga de criadores."], ["Sábado Bebé e família", "Artigos infantis de curta utilização. Passa para dia 8 porque dia 1 é feriado."], ["Sábado Casa de verão", "Decoração e utilidades."], ["Cada tema prepara-se com três semanas", "Três semanas antes, reservar artigos numa zona do armazém. Duas semanas antes, criar o evento e anunciar o tema. Na semana, a montra de terça é do tema. Depois, registar o que se vendeu por categoria."], ["Impulsionar metade dos sábados", "Se houver verba, impulsionar no Meta, nos quatro dias anteriores, a publicação que melhor resultou, perto de Ermesinde. Só em metade dos sábados, para saber se traz gente nova."]]], ["Criadores e parcerias", [["«Venham renovar este móvel comigo»", "Três a cinco criadores do Grande Porto, entre mil e 50 mil seguidores, recebem um vale de 40 € em artigos, escolhem uma peça e mostram a renovação num Reel em colaboração com o @gira.lipor."], ["Um link próprio por criador", "Cada criador tem o seu link (por exemplo, lipor.pt/gira/restauro), com parâmetros UTM, para pôr nas Stories e na bio. No Google Analytics vê-se quantas pessoas entraram por cada link e quantas foram ver como lá chegar, como no marketing de afiliados."], ["Segunda vaga de criadores", "Em março, convidar os criadores cujos links trouxeram mais gente, para publicar na semana do Sábado Do lixo ao luxo."], ["Grupo «Móveis e afins de segunda mão no Porto»", "Pedir aos administradores autorização para divulgar os sábados temáticos no grupo."], ["Kit para associações de estudantes e ESN Porto", "Imagem, datas e o guia de como chegar, a tempo da chegada dos estudantes do segundo semestre."]]], ["Comunidade e newsletter", [["Comunidade de WhatsApp GIRA", "Os Comunicados, onde só a equipa publica e os números não se veem, e dois grupos opcionais: Ideias e Antes e depois. Já está criada para a demonstração."], ["Mensagem de boas-vindas", "Uma mensagem para quem entra: o que vai receber, quando e como sair."], ["Montra semanal nos Comunicados", "Uma mensagem por semana, à terça ao fim do dia, com as peças que vão estar à venda. Só se publica quando há montra."], ["Newsletter com categorias", "Juntar ao formulário que já existe a opção «Venda de Garagem» e até duas categorias de interesse. Sai na segunda quinzena de cada mês, com o tema do sábado seguinte."]]], ["Na venda e na rua", [["Placa de mesa na caixa", "Display de acrílico com base de madeira, na mesa da caixa, com QR para a comunidade de WhatsApp e para o site do GIRA."], ["Autocolante «Isto ainda gira?»", "Nos ecopontos e contentores de rua: os objetos em bom estado têm outro destino, a recolha em casa ou o contentor do GIRA no ecocentro. O QR abre o site."], ["Cartaz nos ecocentros e para quem marca recolha", "Cartaz A4 nos ecocentros e enviado por WhatsApp a quem agenda uma recolha, com o QR para a comunidade."], ["Etiqueta da próxima vida", "Etiqueta em cartão nas peças especiais, com QR para o mural de ideias e #achadoGIRA."]]], ["Medição", [["GA4 no site da LIPOR", "O site só tem o código do Universal Analytics, que a Google deixou de processar em julho de 2023. Sem o GA4, que é gratuito, não se medem os cliques das redes e da newsletter."], ["Duas perguntas na caixa", "«Como soube da venda?» (redes sociais, Google ou Maps, alguém me disse, já conhecia) e «É a primeira vez que cá vem?»."], ["Uma ligação por suporte", "Cada peça com QR abre uma secção diferente do site, para saber de onde vem cada membro."], ["Teste da montra", "Semanas 1 e 3 com peças e preços, semanas 2 e 4 genéricas, com o mesmo dia, hora e formato. Fica a versão que trouxer mais guardados e pedidos de direções."], ["Painel mensal com seis números", "Compradores por venda, respostas «redes sociais» e «Google ou Maps» na caixa, pedidos de direções, guardados da montra, membros da comunidade e entradas pelos links dos criadores."], ["Escuta regular", "Rever comentários, mensagens e críticas e juntar à página as dúvidas que se repetem."], ["Revisão dos números", "Ler os números em conjunto. Se as direções sobem e os compradores não, rever a página, o horário e o caminho. Se o link de um criador traz pouca gente, convida-se outro."]]], ["Segunda fase", [["A história da peça", "Quem entrega um objeto pode deixar uma frase sobre ele, que segue na etiqueta da peça especial, com QR e #achadoGIRA. Só com autorização e sem dados pessoais."], ["Passaporte GIRA", "Um cartão de carimbos: um carimbo por visita e, à quinta, um vale de 5 € em artigos. Dá uma razão para voltar e mostra quem regressa."], ["Oficina de restauro", "No sábado Do lixo ao luxo, com a criadora de restauro: aprende-se, compra-se a peça e leva-se para casa."]]]], "textos": [{"id": "t-bio", "titulo": "Bio do @gira.lipor", "texto": "O que é giro volta a girar. Móveis e objetos verificados e higienizados pela LIPOR. Quartas e 1.º sábado · 9h–17h · Ermesinde. Drop de Terça às 18h30.", "nota": "Cabe nos 150 caracteres do Instagram."}, {"id": "t-objeto", "titulo": "Story de terça de manhã", "texto": "Objeto mistério. O que é? E quanto vai custar amanhã? Responde e descobre às 18h30.", "nota": "Com a sondagem do Instagram."}, {"id": "t-drop", "titulo": "Legenda do Drop de Terça", "texto": "Os achados desta quarta: uma poltrona dos anos 70, um candeeiro de latão e loiça para uma casa inteira. Amanhã, das 9h às 17h, na Rua das Macieiras, 780, em Ermesinde. Enquanto houver.", "nota": "Basta trocar as peças pelas da semana."}, {"id": "t-evento", "titulo": "Sábado com tema (exemplo)", "texto": "Sábado Casa Nova, [dia], das 9h às 17h. Começar o ano com a casa arrumada não tem de custar muito: loiça, arrumação e pequenos móveis em segunda mão, verificados e higienizados. Rua das Macieiras, 780, Ermesinde.", "nota": "Basta mudar o tema, o dia e as peças."}, {"id": "t-caixa", "titulo": "Caixa surpresa", "texto": "Caixa surpresa de [mês]! Uma caixa cheia de achados da Venda de Garagem pode ser tua. Para participar: segue o @gira.lipor e identifica dois amigos nos comentários deste post. O vencedor é anunciado a [data], como diz o regulamento. A caixa levanta-se na venda, em Ermesinde. Regulamento na bio.", "nota": ""}, {"id": "t-regulamento", "titulo": "O que pôr no regulamento da Caixa surpresa", "texto": "Quem organiza, o período do passatempo, quem pode participar, como se participa, como se escolhe o vencedor (um sorteio precisa de autorização prévia; a alternativa é escolher o comentário mais criativo), o prémio e onde se levanta, quando se anuncia o vencedor, o que se faz aos dados pessoais e que o passatempo não é do Instagram.", "nota": "Uma lista para quem tratar do regulamento na LIPOR."}, {"id": "t-criadores", "titulo": "Convite a criadores", "texto": "Olá! Somos a equipa da Venda de Garagem LIPOR, em Ermesinde. Gostámos muito do teu trabalho de restauro e queríamos convidar-te a visitar a venda e escolher uma peça para transformar. Oferecemos um vale de 40 € e um link próprio para as tuas Stories, e a colaboração é identificada como parceria. Podemos falar?", "nota": ""}, {"id": "t-boasvindas", "titulo": "Boas-vindas da comunidade", "texto": "Olá! Bem-vindo à comunidade GIRA. Nos Comunicados, uma mensagem por semana, à terça ao fim do dia, com as peças que vão estar à venda. Estamos na Rua das Macieiras, 780, em Ermesinde, às quartas e no primeiro sábado do mês, das 9h às 17h. Para sair, basta sair da comunidade.", "nota": ""}, {"id": "t-recolha", "titulo": "Para quem marca uma recolha", "texto": "Obrigado por marcar a recolha. Os objetos em bom estado seguem para o GIRA, a Venda de Garagem da LIPOR, e ganham outra casa. Quer saber o que chega na próxima semana? Entre na comunidade: [link]", "nota": "Vai bem com o cartaz."}, {"id": "t-faq", "titulo": "As perguntas de sempre", "texto": "Quando abre? Às quartas-feiras e no primeiro sábado de cada mês, das 9h às 17h. Se calhar num feriado, a quarta é cancelada e o sábado passa para o seguinte.\nOnde fica? Na Rua das Macieiras, 780, em Ermesinde, ao lado do ecocentro da Formiga.\nPosso ir sem carro? Sim. Uma opção é o comboio de Campanhã até Águas Santas/Palmilheira (8 minutos), seguido de cerca de 26 minutos a pé.\nPode fechar mais cedo? Sim, se os artigos esgotarem antes das 17h.", "nota": "Para responder a mensagens ou pôr na página da venda."}], "pecas": [{"id": "stories", "sec": "redes", "title": "Stories da semana", "text": "Terça de manhã, terça ao fim do dia e quarta ao meio-dia. Troca-se o desenho pela fotografia da peça.", "size": "1080 × 1920", "wide": false, "files": [{"path": "Pecas/Story_1_terca_10h_objeto_misterio_1080x1920.png", "label": "Objeto Mistério"}, {"path": "Pecas/Story_2_terca_18h30_revelacao_1080x1920.png", "label": "Revelação"}, {"path": "Pecas/Story_3_quarta_12h_reposicao_1080x1920.png", "label": "Reposição"}]}, {"id": "carrossel", "sec": "redes", "title": "Carrossel Drop de Terça", "text": "Capa, peças e «quando e onde». O preço fica sempre à vista.", "size": "1080 × 1350", "wide": false, "files": [{"path": "Pecas/Carrossel_DropDeTerca_1_capa_1080x1350.png", "label": "Capa"}, {"path": "Pecas/Carrossel_DropDeTerca_2_peca_1080x1350.png", "label": "Peça"}, {"path": "Pecas/Carrossel_DropDeTerca_3_peca_1080x1350.png", "label": "Peça"}, {"path": "Pecas/Carrossel_DropDeTerca_6_quando_e_onde_1080x1350.png", "label": "Quando e onde"}]}, {"id": "fotos", "sec": "redes", "title": "O mesmo carrossel, com fotografias", "text": "Um exemplo. As fotografias são do Unsplash e os preços são inventados.", "size": "1080 × 1350", "wide": false, "files": [{"path": "Pecas/Posts/Carrossel_DropDeTerca_2_foto_1080x1350.png", "label": "2"}, {"path": "Pecas/Posts/Carrossel_DropDeTerca_3_foto_1080x1350.png", "label": "3"}, {"path": "Pecas/Posts/Carrossel_DropDeTerca_4_foto_1080x1350.png", "label": "4"}, {"path": "Pecas/Posts/Carrossel_DropDeTerca_5_foto_1080x1350.png", "label": "5"}]}, {"id": "caixa", "sec": "redes", "title": "Caixa surpresa", "text": "O texto está mais abaixo, em Textos já escritos.", "size": "1080 × 1920", "wide": false, "files": [{"path": "Pecas/Posts/Story_Caixa_Surpresa_1080x1920.png", "label": "Story"}]}, {"id": "capas", "sec": "redes", "title": "Capas dos sábados com tema", "text": "Para o evento no Facebook e para a newsletter.", "size": "1920 × 1006", "wide": true, "files": [{"path": "Pecas/Capa_evento_1_Casa_Nova_1920x1006.png", "label": "Casa Nova"}, {"path": "Pecas/Capa_evento_2_Quarto_por_45_euros_1920x1006.png", "label": "Quarto por 45 €"}, {"path": "Pecas/Capa_evento_3_Varanda_e_jardim_1920x1006.png", "label": "Varanda e jardim"}, {"path": "Pecas/Capa_evento_4_Do_lixo_ao_luxo_1920x1006.png", "label": "Do lixo ao luxo"}, {"path": "Pecas/Capa_evento_5_Bebe_e_familia_1920x1006.png", "label": "Bebé e família"}, {"path": "Pecas/Capa_evento_6_Casa_de_verao_1920x1006.png", "label": "Casa de verão"}]}, {"id": "reel45", "sec": "redes", "title": "Reel «Quarto por 45 €»", "text": "O mesmo vídeo serve o Reel e o TikTok.", "size": "1080 × 1920", "wide": false, "files": [{"path": "Pecas/Posts/TikTok_Reel_Quarto_por_45_1080x1920.png", "label": "Capa do vídeo"}, {"path": "Pecas/Posts/Maqueta_TikTok_Quarto_por_45.png", "label": "Maqueta"}]}, {"id": "antesdepois", "sec": "redes", "title": "Antes e depois", "text": "Para mostrar o que alguém fez com o seu achado.", "size": "1080 × 1080", "wide": false, "files": [{"path": "Pecas/Posts/Post_achadoGIRA_antes_e_depois_1080x1080.png", "label": "Publicação"}]}, {"id": "perfil", "sec": "redes", "title": "Perfil @gira.lipor", "text": "Como o perfil pode ficar. O nome ainda tem de ser confirmado e registado.", "size": "", "wide": false, "files": [{"path": "Pecas/Posts/Maqueta_perfil_Instagram_gira.lipor.png", "label": "Perfil"}, {"path": "Pecas/Destaque_Instagram_VendaDeGaragem_1080x1920.png", "label": "Capa de destaque"}]}, {"id": "comunidade", "sec": "redes", "title": "Comunidade de WhatsApp", "text": "As fotos da comunidade e dos dois grupos.", "size": "", "wide": false, "files": [{"path": "Pecas/Avatar_canal_WhatsApp_640x640.png", "label": "Comunidade"}, {"path": "Logotipo/GIRA_grupo_Ideias.png", "label": "Grupo Ideias"}, {"path": "Logotipo/GIRA_grupo_Antes_e_depois.png", "label": "Grupo Antes e depois"}, {"path": "Pecas/Posts/Maqueta_Comunicados_WhatsApp.png", "label": "Comunicados"}]}, {"id": "placa", "sec": "venda", "title": "Placa de mesa", "text": "Para a mesa da caixa, em acrílico, com dois QR: comunidade e site.", "size": "A6 vertical", "wide": true, "files": [{"path": "Pecas/Placa_mesa_comunidade_frente.png", "label": "Para imprimir"}, {"path": "Pecas/Placa_mesa_comunidade_maqueta.png", "label": "Fotografia"}]}, {"id": "cartaz", "sec": "venda", "title": "Cartaz", "text": "Para os ecocentros e para enviar a quem marca uma recolha.", "size": "A4", "wide": false, "files": [{"path": "Pecas/Cartaz_caixa_A4.pdf", "label": "PDF"}, {"path": "Pecas/Cartaz_caixa_A4.png", "label": "Imagem"}]}, {"id": "autocolante", "sec": "venda", "title": "Autocolante «Isto ainda gira?»", "text": "Para os ecopontos e contentores de rua.", "size": "", "wide": false, "files": [{"path": "Pecas/Autocolante_contentor.png", "label": "Autocolante"}, {"path": "Pecas/Contentor_verde_autocolante_final.png", "label": "No contentor"}]}, {"id": "etiqueta", "sec": "venda", "title": "Etiqueta da próxima vida", "text": "Em cartão, para as peças especiais.", "size": "70 × 108 mm", "wide": false, "files": [{"path": "Pecas/Etiqueta_proxima_vida_70x108mm.pdf", "label": "PDF"}]}, {"id": "historia", "sec": "venda", "title": "Etiqueta com a história da peça", "text": "Para mais tarde.", "size": "", "wide": false, "files": [{"path": "Pecas/Etiqueta_historia_da_peca.png", "label": "Etiqueta"}]}, {"id": "passaporte", "sec": "venda", "title": "Passaporte GIRA", "text": "Para mais tarde.", "size": "85 × 54 mm", "wide": true, "files": [{"path": "Pecas/Passaporte_GIRA_85x54mm.png", "label": "Cartão"}]}], "logos": [{"f": "gira_logo", "t": "Principal", "bg": "claro"}, {"f": "gira_logo_branco", "t": "Branco", "bg": "azul"}, {"f": "gira_logo_preto", "t": "Preto", "bg": "claro"}, {"f": "gira_marca", "t": "Só a palavra", "bg": "claro"}, {"f": "gira_marca_branco", "t": "Só a palavra, branco", "bg": "azul"}, {"f": "gira_simbolo_azul", "t": "Símbolo", "bg": "claro"}, {"f": "gira_simbolo_branco", "t": "Símbolo branco", "bg": "azul"}, {"f": "gira_selo", "t": "Selo", "bg": "claro"}, {"f": "gira_selo_branco", "t": "Selo branco", "bg": "azul"}]}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const base=p=>p.split('/').pop();
+const ext=p=>p.split('.').pop().toUpperCase();
+const prev=p=>'p/'+base(p).replace(/\.(png|pdf)$/i,'.jpg');
+const DLI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2600)};
+
+/* logótipo e cores */
+$('#logos').innerHTML=D.logos.map(l=>'<article class="logo"><div class="sw '+(l.bg==='azul'?'azul':'')+'"><img src="p/'+esc(l.f)+'.png" alt="Logótipo GIRA, '+esc(l.t)+'" loading="lazy"></div><div class="lb"><b>'+esc(l.t)+'</b><span><a href="Logotipo/'+esc(l.f)+'.svg" data-name="'+esc(l.f)+'.svg">SVG</a><a href="Logotipo/'+esc(l.f)+'.png" data-name="'+esc(l.f)+'.png">PNG</a></span></div></article>').join('');
+const CORES=[['#2C61E1','Azul GIRA'],['#F3F1EC','Creme'],['#FFFFFF','Branco'],['#1B1B1B','Tinta']];
+$('#colors').innerHTML=CORES.map(([h,n])=>'<div class="color"><i style="background:'+h+'"></i><span><b>'+n+'</b> '+h+'</span><button type="button" data-copy="'+h+'">Copiar</button></div>').join('');
+
+/* peças */
+function card(p){
+ const stem=f=>f.path.replace(/\.[a-z]+$/i,'');
+ const sh=p.files.filter(f=>!(/\.pdf$/i.test(f.path)&&p.files.some(g=>g!==f&&stem(g)===stem(f))));
+ const one=sh.length===1;
+ const shots=sh.map(f=>'<button type="button" class="shot zoom" data-src="'+esc(/\.pdf$/i.test(f.path)?prev(f.path):f.path)+'" data-dl="'+esc(f.path)+'" data-title="'+esc(p.title+(one?'':', '+f.label))+'"><img src="'+esc(prev(f.path))+'" alt="'+esc(p.title+', '+f.label)+'" loading="lazy"></button>').join('');
+ const files=p.files.map(f=>'<a href="'+esc(f.path)+'" data-name="'+esc(base(f.path))+'">'+DLI+esc(p.files.length===1?'Descarregar':f.label)+'</a>').join('');
+ return '<article class="pc'+(p.wide?' wide':'')+'" id="p-'+esc(p.id)+'"><div class="shots'+(one?' one':'')+'">'+shots+'</div><div class="pb"><h3>'+esc(p.title)+'</h3>'+(p.size?'<p class="m">'+esc(p.size)+'</p>':'')+'<p>'+esc(p.text)+'</p><div class="files">'+files+'</div></div></article>';
+}
+$('#g-redes').innerHTML=D.pecas.filter(p=>p.sec==='redes').map(card).join('');
+$('#g-venda').innerHTML=D.pecas.filter(p=>p.sec==='venda').map(card).join('');
+
+/* caixa de ideias */
+$('#groups').innerHTML=D.ideias.map(([g,items])=>'<div class="group"><h3>'+esc(g)+'</h3><ul>'+items.map(([t,x])=>'<li><b>'+esc(t)+'</b><span>'+esc(x)+'</span></li>').join('')+'</ul></div>').join('');
+
+/* textos */
+$('#texts').innerHTML=D.textos.map(t=>'<article class="tx" id="'+esc(t.id)+'"><h3>'+esc(t.titulo)+'</h3><blockquote>'+esc(t.texto)+'</blockquote><div class="tn"><span>'+esc(t.nota)+'</span><button type="button" class="copy" data-copy-id="'+esc(t.id)+'">Copiar</button></div></article>').join('');
+
+/* copiar */
+async function copy(t,ok,el){try{await navigator.clipboard.writeText(t);toast(ok)}catch(e){if(el){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}toast('Texto selecionado: use Ctrl+C')}}
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-copy]');if(c){copy(c.dataset.copy,'Copiado: '+c.dataset.copy);return}
+ const t=e.target.closest('[data-copy-id]');if(t){const x=D.textos.find(y=>y.id===t.dataset.copyId);copy(x.texto,'Copiado',t.closest('.tx').querySelector('blockquote'))}
+});
+
+/* descarregar: pelo Claude quando existe; senão, a ligação abre o ficheiro */
+let DL=null;
+try{if(window.claude&&typeof window.claude.use==='function'){window.claude.use('downloads').then(d=>{DL=d||null}).catch(()=>{})}}catch(e){}
+document.addEventListener('click',async e=>{
+ const a=e.target.closest('a[data-name]');if(!a||!DL)return;
+ e.preventDefault();
+ try{
+  const r=await fetch(a.getAttribute('href'));if(!r.ok)throw 0;const b=await r.blob();
+  await DL.save({filename:a.dataset.name,data:b});toast('Pronto: '+a.dataset.name);
+ }catch(err){const k=err&&err.code;if(k==='declined')return;toast(k==='rate_limited'?'Espere um momento e tente de novo.':'Não foi possível descarregar aqui.')}
+});
+
+/* ver em grande */
+const lb=$('#lb');
+document.addEventListener('click',e=>{
+ const z=e.target.closest('.zoom');if(!z)return;
+ const dl=z.dataset.dl||z.dataset.src;
+ $('#lbI').src=z.dataset.src;$('#lbI').alt=z.dataset.title;$('#lbT').textContent=z.dataset.title;
+ const d=$('#lbD');d.href=dl;d.dataset.name=base(dl);d.textContent='Descarregar ('+ext(dl)+')';
+ if(typeof lb.showModal==='function')lb.showModal();else lb.setAttribute('open','');
+});
+$('#lbX').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+}
+</script>
+</body>
+</html>
