@@ -1106,6 +1106,11 @@ const goPage=pg=>{if(location.hash!=='#'+pg)location.hash=pg;else route()};
 
 // ---------- chat com IA ----------
 const log=$('#log'),inp=$('#q');const hist=[];let busy=false,sample=null,imgOK=false;
+/* fora do Claude: IA gratuita sem chave (Pollinations), só texto, 1 resposta a cada 45 s por IP */
+const freeSample=async(msgs)=>{const r=await fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai',messages:msgs})});
+ if(r.status===402||r.status===429){const e=new Error('limite');e.code='rate_limited';throw e}
+ if(!r.ok)throw new Error('erro '+r.status);const j=await r.json();const t=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;if(!t)throw new Error('vazio');return{text:t}};
+const useFree=()=>{sample=freeSample;imgOK=false;$('#off').style.display='none';$('#camL').style.display='none'};
 const SYS='És o assistente do site do GIRA, o projeto de reutilização da LIPOR (Venda de Garagem, Rua das Macieiras 780, Ermesinde; quartas e 1.º sábado do mês, 9h-17h). Responde sempre em português de Portugal, com tom simpático e prático, em no máximo 120 palavras. Quando te descreverem ou mostrarem um objeto, diz numa linha o que vês, dá 2 ou 3 ideias concretas para o reaproveitar (com dificuldade e materiais) e termina com uma linha: se não o quiserem, podem levá-lo ao contentor do GIRA num ecocentro, se estiver em boas condições (não aceita colchões, roupa e calçado, computadores nem grandes eletrodomésticos). Se a fotografia não mostrar um objeto, pede outra. Não inventes preços, horários nem contactos além destes. Sem listas longas nem emojis.';
 const add=(t,who,img)=>{const d=document.createElement('div');d.className='msg '+who;if(img){const i=document.createElement('img');i.src=img;i.alt='Fotografia enviada';d.appendChild(i)}if(t)d.appendChild(document.createTextNode(t));log.appendChild(d);log.scrollTop=log.scrollHeight;return d};
 async function ask(text,file){
@@ -1117,15 +1122,15 @@ async function ask(text,file){
  const msgs=[{role:'user',content:SYS+'\n\nPergunta: '+hist[0].content},...hist.slice(1)];
  try{const opts={cache:false,modelTier:'quick',onText:({text})=>{out.textContent=text;log.scrollTop=log.scrollHeight}};if(file&&imgOK)opts.images=[file];
   const r=await sample(msgs,opts);out.textContent=r.text;hist.push({role:'assistant',content:r.text})}
- catch(e){hist.pop();out.textContent=e&&e.code==='rate_limited'?'Muitas perguntas seguidas. Tenta daqui a um minuto.':'Não consegui responder agora.';if(e&&e.code==='not_granted')$('#off').style.display='block'}
+ catch(e){hist.pop();out.textContent=e&&e.code==='rate_limited'?'Muitas perguntas ao mesmo tempo. Tenta de novo daqui a um minuto.':'Não consegui responder agora.';if(e&&e.code==='not_granted')$('#off').style.display='block'}
  busy=false;
 }
 $('#ask').addEventListener('submit',e=>{e.preventDefault();const t=inp.value;inp.value='';ask(t)});
 $$('#sugg button').forEach(b=>b.addEventListener('click',()=>ask(b.textContent)));
 $('#photo').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;if(!imgOK){toast('Fotografias não disponíveis aqui; descreve o objeto por escrito.');return}ask(inp.value,f);inp.value=''});
 $$('.askai').forEach(b=>b.addEventListener('click',()=>{goPage('chat');ask(b.dataset.q)}));
-if(window.claude&&window.claude.use){window.claude.use('sample').then(async s=>{sample=s;if(!s){$('#off').style.display='block';$('#camL').style.display='none';return}
- try{imgOK=!!(await s.limits()).images}catch(e){imgOK=false}if(!imgOK)$('#camL').style.display='none'})}else{$('#off').style.display='block';$('#camL').style.display='none'}
+if(window.claude&&window.claude.use){window.claude.use('sample').then(async s=>{sample=s;if(!s){useFree();return}
+ try{imgOK=!!(await s.limits()).images}catch(e){imgOK=false}if(!imgOK)$('#camL').style.display='none'}).catch(useFree)}else{useFree()}
 
 // ---------- movimento: desenhos a traço e entrada dos blocos ----------
 const prep=svg=>{const g=svg.querySelector('g[filter]');if(!g)return;[...g.children].forEach(c=>{if(c.tagName==='path'){c.setAttribute('pathLength','1');c.classList.add('dp')}else c.classList.add('gp')})};
