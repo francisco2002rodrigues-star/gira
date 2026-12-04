@@ -1056,8 +1056,8 @@ svg.drawing .gp{opacity:0;animation:fi .7s 1.1s forwards}
   <span class="tag b">A minha conta GIRA</span>
   <div id="cNova">
    <h2>O teu cartão GIRA, <em>no telemóvel</em></h2>
-   <p class="lead">Cria a conta numa volta: recebes um número de cliente, o Passaporte GIRA digital e avisos só do que te interessa.</p>
-   <ul class="vant"><li><b>Número de cliente</b><span>Mostras o QR na caixa e fica tudo registado.</span></li><li><b>Passaporte digital</b><span>Um carimbo por visita; à quinta, 25 % de desconto numa compra.</span></li><li><b>Avisos à medida</b><span>Só recebes o que escolheres: móveis, criança, livros…</span></li></ul>
+   <p class="lead">Cria a conta numa volta: recebes um número de cliente, o cartão Volta e Meia no telemóvel e avisos só do que te interessa.</p>
+   <ul class="vant"><li><b>Número de cliente</b><span>Mostras o QR na caixa e fica tudo registado.</span></li><li><b>Cartão Volta e Meia</b><span>Um carimbo por visita; à quinta, 25 % de desconto numa compra.</span></li><li><b>Avisos à medida</b><span>Só recebes o que escolheres: móveis, criança, livros…</span></li></ul>
    <p class="convite" id="cConvite" hidden></p>
    <form id="cForm" class="cform" novalidate>
     <div class="row2"><label>Primeiro nome<input name="nome" required maxlength="40" autocomplete="given-name"></label>
@@ -1076,7 +1076,7 @@ svg.drawing .gp{opacity:0;animation:fi .7s 1.1s forwards}
   </div>
   <div id="cFeita" hidden>
    <div class="chead"><div><h2>Olá, <em id="cNome"></em>.</h2><p class="csub" id="cSub"></p></div><span class="csync" id="cSync"></span></div>
-   <div class="ctabs" role="tablist"><button type="button" role="tab" data-t="cartao" class="on">Cartão</button><button type="button" role="tab" data-t="passaporte">Passaporte</button><button type="button" role="tab" data-t="avisos">Avisos</button><button type="button" role="tab" data-t="dados">Dados</button></div>
+   <div class="ctabs" role="tablist"><button type="button" role="tab" data-t="cartao" class="on">Cartão</button><button type="button" role="tab" data-t="carimbos">Carimbos</button><button type="button" role="tab" data-t="avisos">Avisos</button><button type="button" role="tab" data-t="dados">Dados</button></div>
    <div class="cpane" data-p="cartao">
     <div class="two cgrid">
      <div>
@@ -1089,15 +1089,15 @@ svg.drawing .gp{opacity:0;animation:fi .7s 1.1s forwards}
      </div>
     </div>
    </div>
-   <div class="cpane" data-p="passaporte" hidden>
+   <div class="cpane" data-p="carimbos" hidden>
     <div class="two cgrid">
      <div>
-      <h3>Passaporte GIRA</h3>
+      <h3>Cartão Volta e Meia</h3>
       <p class="pfun">À quinta é de vez.</p>
       <p style="color:var(--soft)">Um carimbo por visita, na caixa. À quinta, tens 25 % de desconto numa compra.</p>
       <div class="pass" id="cPass"></div>
       <p class="pmsg" id="cPmsg"></p>
-      <div class="cupao" id="cCupao" hidden><b>Desconto de 25 % disponível</b><span>Mostra este ecrã na caixa, numa compra à tua escolha. Depois de usado, começa um passaporte novo.</span><code id="cCod"></code></div>
+      <div class="cupao" id="cCupao" hidden><b>Desconto de 25 % disponível</b><span>Mostra este ecrã na caixa, numa compra à tua escolha. Depois de usado, começa um cartão novo.</span><code id="cCod"></code></div>
      </div>
      <div>
       <h3>As tuas visitas</h3>
@@ -1427,7 +1427,7 @@ let acc=ld(),editing=false,qrLib=null,tab='cartao';
 if(acc&&!acc.avisos)acc.avisos=acc.news===false?'':'newsletter,lembrete,procuro';
 let amigo=null;try{amigo=new URLSearchParams(location.search).get('amigo')||sessionStorage.getItem('gira_amigo')}catch(e){}
 if(amigo&&!/^GIRA-\d{6}$/.test(amigo))amigo=null;
-if(amigo&&!acc){try{sessionStorage.setItem('gira_amigo',amigo)}catch(e){}$('#cConvite').hidden=false;$('#cConvite').textContent='Vens a convite de '+amigo+'. Cria a conta e começas com o primeiro carimbo do Passaporte.'}
+if(amigo&&!acc){try{sessionStorage.setItem('gira_amigo',amigo)}catch(e){}$('#cConvite').hidden=false;$('#cConvite').textContent='Vens a convite de '+amigo+'. Cria a conta e começas com o primeiro carimbo do cartão Volta e Meia.'}
 const link=()=>(location.protocol==='file:'?'https://francisco2002rodrigues-star.github.io/gira/':location.origin+location.pathname)+'?amigo='+acc.numero+'#conta';
 $$('.opts').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;g.classList.remove('bad');
  if(g.dataset.one)$$('.opt',g).forEach(x=>x.classList.toggle('on',x===b));else b.classList.toggle('on')}));
@@ -1440,7 +1440,7 @@ const drawQR=async n=>{const el=$('#cQR');el.textContent='';try{const q=(await l
 const MARK='<svg viewBox="0 0 553 417"><use href="#mark"/></svg>';
 const cod=()=>'GIRA25-'+acc.numero.slice(-4)+'-'+String((acc.hist||[]).length||5).padStart(2,'0');
 const drawPass=()=>{const c=acc.carimbos||0;$('#cPass').innerHTML=[1,2,3,4,5].map(i=>i<=c?'<i class="on">'+MARK+'</i>':i===5?'<i class="last">25 %<br>desc.</i>':'<i>'+i+'</i>').join('');
- $('#cPmsg').textContent=c>=5?'Passaporte completo!':c?'Faltam '+(5-c)+(5-c===1?' visita':' visitas')+' para o desconto.':'Ainda sem carimbos. O primeiro é na próxima visita.';
+ $('#cPmsg').textContent=c>=5?'Cartão completo!':c?'Faltam '+(5-c)+(5-c===1?' visita':' visitas')+' para o desconto.':'Ainda sem carimbos. O primeiro é na próxima visita.';
  $('#cCupao').hidden=c<5;if(c>=5)$('#cCod').textContent=cod();
  const h=(acc.hist||[]).slice().reverse();
  $('#cHist').innerHTML=h.length?h.slice(0,6).map(x=>'<li>'+esc(fmtD(x.d))+'<span>'+esc(x.t)+'</span></li>').join(''):'<li class="empty">Ainda não há visitas registadas.</li>';
@@ -1487,7 +1487,7 @@ F.addEventListener('submit',async e=>{e.preventDefault();let ok=true;
 $$('input,select',F).forEach(x=>x.addEventListener('input',()=>x.classList.remove('bad')));
 F.rgpd.addEventListener('change',()=>F.rgpd.parentNode.classList.remove('bad'));
 $('#cStamp').addEventListener('click',e=>{const c=acc.carimbos||0;acc.hist=acc.hist||[];
- if(c>=5){acc.carimbos=0;acc.hist.push({d:hoje(),t:'Desconto de 25 % usado'});toast('Desconto usado. Começa um passaporte novo.')}
+ if(c>=5){acc.carimbos=0;acc.hist.push({d:hoje(),t:'Desconto de 25 % usado'});toast('Desconto usado. Começa um cartão novo.')}
  else{acc.carimbos=c+1;acc.hist.push({d:hoje(),t:'Carimbo na caixa'});if(acc.carimbos===5)burst(e.currentTarget)}
  sv(acc);drawPass();if(!acc.local)api({acao:'carimbo',numero:acc.numero,token:acc.token,carimbos:acc.carimbos}).catch(()=>{})});
 $('#aSave').addEventListener('click',async e=>{const b=e.currentTarget;const av=$$('.sw input').filter(i=>i.checked).map(i=>i.dataset.a).join(',');
