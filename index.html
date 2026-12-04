@@ -1056,8 +1056,8 @@ svg.drawing .gp{opacity:0;animation:fi .7s 1.1s forwards}
   <span class="tag b">A minha conta GIRA</span>
   <div id="cNova">
    <h2>O teu cartão GIRA, <em>no telemóvel</em></h2>
-   <p class="lead">Cria a conta numa volta: recebes um número de cliente, o cartão Volta e Meia no telemóvel e avisos só do que te interessa.</p>
-   <ul class="vant"><li><b>Número de cliente</b><span>Mostras o QR na caixa e fica tudo registado.</span></li><li><b>Cartão Volta e Meia</b><span>Um carimbo por visita; à quinta, 25 % de desconto numa compra.</span></li><li><b>Avisos à medida</b><span>Só recebes o que escolheres: móveis, criança, livros…</span></li></ul>
+   <p class="lead">Cria a conta numa volta: recebes um número de cliente, o cartão Volta a Girar no telemóvel e avisos só do que te interessa.</p>
+   <ul class="vant"><li><b>Número de cliente</b><span>Mostras o QR na caixa e fica tudo registado.</span></li><li><b>Cartão Volta a Girar</b><span>Um carimbo por visita; à quinta, 25 % de desconto numa compra.</span></li><li><b>Avisos à medida</b><span>Só recebes o que escolheres: móveis, criança, livros…</span></li></ul>
    <p class="convite" id="cConvite" hidden></p>
    <form id="cForm" class="cform" novalidate>
     <div class="row2"><label>Primeiro nome<input name="nome" required maxlength="40" autocomplete="given-name"></label>
@@ -1092,7 +1092,7 @@ svg.drawing .gp{opacity:0;animation:fi .7s 1.1s forwards}
    <div class="cpane" data-p="carimbos" hidden>
     <div class="two cgrid">
      <div>
-      <h3>Cartão Volta e Meia</h3>
+      <h3>Cartão Volta a Girar</h3>
       <p class="pfun">À quinta é de vez.</p>
       <p style="color:var(--soft)">Um carimbo por visita, na caixa. À quinta, tens 25 % de desconto numa compra.</p>
       <div class="pass" id="cPass"></div>
@@ -1427,7 +1427,7 @@ let acc=ld(),editing=false,qrLib=null,tab='cartao';
 if(acc&&!acc.avisos)acc.avisos=acc.news===false?'':'newsletter,lembrete,procuro';
 let amigo=null;try{amigo=new URLSearchParams(location.search).get('amigo')||sessionStorage.getItem('gira_amigo')}catch(e){}
 if(amigo&&!/^GIRA-\d{6}$/.test(amigo))amigo=null;
-if(amigo&&!acc){try{sessionStorage.setItem('gira_amigo',amigo)}catch(e){}$('#cConvite').hidden=false;$('#cConvite').textContent='Vens a convite de '+amigo+'. Cria a conta e começas com o primeiro carimbo do cartão Volta e Meia.'}
+if(amigo&&!acc){try{sessionStorage.setItem('gira_amigo',amigo)}catch(e){}$('#cConvite').hidden=false;$('#cConvite').textContent='Vens a convite de '+amigo+'. Cria a conta e começas com o primeiro carimbo do cartão Volta a Girar.'}
 const link=()=>(location.protocol==='file:'?'https://francisco2002rodrigues-star.github.io/gira/':location.origin+location.pathname)+'?amigo='+acc.numero+'#conta';
 $$('.opts').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;g.classList.remove('bad');
  if(g.dataset.one)$$('.opt',g).forEach(x=>x.classList.toggle('on',x===b));else b.classList.toggle('on')}));
