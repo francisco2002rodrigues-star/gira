@@ -714,6 +714,55 @@ svg.drawing .gp{opacity:0;animation:fi .7s 1.1s forwards}
  .js .rv{opacity:1;transform:none}
  .js .rv:not(.in) .flash s::after{transform:none}
 }
+/* conta GIRA */
+.top .acc{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px 0 10px;border:2px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.top .acc svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;color:var(--ink)}
+.top .acc.on{background:var(--ink);color:#fff}.top .acc.on svg{color:#fff}
+@media(min-width:900px){.top .acc{display:none}}
+.vant{list-style:none;display:grid;gap:10px;margin:20px 0 6px;padding:0}
+.vant li{padding:12px 16px;border-left:4px solid var(--blue);background:var(--blue-l);border-radius:0 14px 14px 0}
+.vant b{display:block}.vant span{color:var(--soft);font-size:15px}
+@media(min-width:640px){.vant{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cform{display:grid;gap:16px;margin-top:20px;max-width:760px}
+.cform label{display:grid;gap:6px;font-weight:600}
+.cform small{font-weight:400;color:var(--soft)}
+.cform input:not([type=checkbox]),.cform select{min-height:48px;padding:0 14px;border:2px solid var(--line);border-radius:12px;font:16px Inter,sans-serif;background:#fff;color:var(--ink);width:100%}
+.cform input:focus,.cform select:focus{outline:0;border-color:var(--blue)}
+.cform .bad{border-color:var(--no)!important}
+.cform fieldset{border:0;margin:0;padding:0}.cform legend{font-weight:600;margin-bottom:8px;padding:0}
+.row2{display:grid;gap:16px}@media(min-width:640px){.row2{grid-template-columns:1fr 1fr}}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts.bad .opt{border-color:var(--no)}
+.opt{min-height:42px;padding:0 15px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.opt.on{border-color:var(--blue);background:var(--blue);color:#fff}
+.cform .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--ink)}
+.cform .chk input{width:22px;height:22px;margin-top:1px;accent-color:var(--blue);flex:none}
+.cform .chk.bad{color:var(--no)}
+.ccard{position:relative;max-width:380px;padding:22px 22px 18px;border-radius:22px;background:var(--blue);color:#fff;box-shadow:0 14px 30px -14px rgba(44,97,225,.7)}
+.ccard .ctop{display:flex;justify-content:space-between;align-items:center}
+.ccard .ctop svg{height:40px;width:auto;color:#fff}.ccard .ctop span{font-family:'Patrick Hand',cursive;font-size:22px}
+.ccard .cnum{font:700 30px/1 Inter,sans-serif;letter-spacing:.04em;margin:18px 0 14px}
+.ccard .cqr{width:150px;height:150px;padding:8px;background:#fff;border-radius:12px}
+.ccard .cqr svg,.ccard .cqr img{width:100%;height:100%;display:block}
+.ccard p{margin-top:12px;font-size:14px;opacity:.92}
+.pass{display:flex;gap:10px;margin:14px 0 8px}
+.pass i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:2.5px dashed var(--line);font-style:normal;color:var(--soft);font-weight:600}
+.pass i.on{border:2.5px solid var(--blue);background:var(--blue-l);color:var(--blue)}
+.pass i.on svg{width:34px;height:auto;color:var(--blue)}
+.pass i.last{border-color:var(--blue);color:var(--blue);font-size:13px;text-align:center;line-height:1.05}
+.pmsg{font-weight:600;color:var(--blue);min-height:1.4em}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tags span{padding:6px 12px;border-radius:999px;background:var(--soft-bg);font-size:14px;font-weight:600}
+.cta.danger{color:var(--no);border-color:var(--no)}
+.cgrid{margin-top:20px}
+.painel{margin-top:40px;padding-top:28px;border-top:1.5px dashed var(--line)}
+.resumo{display:grid;gap:22px;margin-top:16px}@media(min-width:760px){.resumo{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.resumo h4{font-size:16px;margin-bottom:8px}
+.resumo .bar{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:4px 8px;align-items:center;font-size:14px;margin-bottom:6px}
+.resumo .bar div{grid-column:1/-1;height:8px;border-radius:4px;background:var(--soft-bg);overflow:hidden}
+.resumo .bar div b{display:block;height:100%;background:var(--blue);border-radius:4px}
+.resumo .bar em{font-style:normal;text-align:right;color:var(--soft)}
+.resumo .tot{grid-column:1/-1;font-weight:600}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -722,7 +771,8 @@ svg.drawing .gp{opacity:0;animation:fi .7s 1.1s forwards}
 
 <header class="top">
  <a href="#inicio" aria-label="GIRA, início"><svg viewBox="0 0 553 417"><use href="#mark"/></svg></a>
- <nav aria-label="Páginas"><a href="#ideias">Ideias</a><a href="#chat">Pergunta ao GIRA</a><a href="#vendas">Vendas</a><a href="#comunidade">Comunidade</a><a href="#visitar">Visitar</a></nav>
+ <nav aria-label="Páginas"><a href="#ideias">Ideias</a><a href="#chat">Pergunta ao GIRA</a><a href="#vendas">Vendas</a><a href="#comunidade">Comunidade</a><a href="#visitar">Visitar</a><a href="#conta">A minha conta</a></nav>
+ <a href="#conta" class="acc" aria-label="A minha conta GIRA"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.9-3.8 3.7-6 7.2-6s6.3 2.2 7.2 6"/></svg><span id="accN">Conta</span></a>
 </header>
 
 <main>
@@ -934,6 +984,7 @@ svg.drawing .gp{opacity:0;animation:fi .7s 1.1s forwards}
     <h3>Entrar na comunidade</h3>
     <p style="color:var(--soft)">Um toque e estás dentro. Ficas logo nos Comunicados; os outros dois grupos são opcionais.</p>
     <div class="btns"><a class="cta wa ring" href="https://chat.whatsapp.com/JEQiAAOHb7LH2Ei0hFtunX">Entrar na Comunidade GIRA</a><button class="cta ghost" type="button" id="copyWA">Copiar link</button></div>
+    <p class="note">Também podes <a href="#conta">criar a tua conta GIRA</a> e escolher os avisos que queres receber.</p>
    </div>
    <div>
     <h3>Segue o GIRA</h3>
@@ -944,6 +995,56 @@ svg.drawing .gp{opacity:0;animation:fi .7s 1.1s forwards}
      <a href="https://www.lipor.pt/" target="_blank" rel="noopener">Site da LIPOR <span>lipor.pt</span></a>
     </div>
    </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="conta" data-page="conta">
+ <div class="wrap">
+  <span class="tag b">A minha conta GIRA</span>
+  <div id="cNova">
+   <h2>O teu cartão GIRA, <em>no telemóvel</em></h2>
+   <p class="lead">Cria a conta numa volta: recebes um número de cliente, o Passaporte GIRA digital e avisos só do que te interessa.</p>
+   <ul class="vant"><li><b>Número de cliente</b><span>Mostras o QR na caixa e fica tudo registado.</span></li><li><b>Passaporte digital</b><span>Um carimbo por visita; à quinta, 25 % de desconto numa compra.</span></li><li><b>Avisos à medida</b><span>Só recebes o que escolheres: móveis, criança, livros…</span></li></ul>
+   <form id="cForm" class="cform" novalidate>
+    <div class="row2"><label>Primeiro nome<input name="nome" required maxlength="40" autocomplete="given-name"></label>
+    <label>Email <small>(opcional)</small><input name="email" type="email" maxlength="80" autocomplete="email"></label></div>
+    <label>Onde vives?<select name="concelho" required><option value="">Escolhe o concelho</option><option>Espinho</option><option>Gondomar</option><option>Maia</option><option>Matosinhos</option><option>Porto</option><option>Póvoa de Varzim</option><option>Valongo</option><option>Vila do Conde</option><option>Outro concelho</option></select></label>
+    <fieldset><legend>O que te traz ao GIRA? <small>Escolhe um</small></legend><div class="opts" data-name="perfil" data-one="1"><button type="button" class="opt" data-v="Casa nova">Casa nova</button><button type="button" class="opt" data-v="Gosto de restaurar">Gosto de restaurar</button><button type="button" class="opt" data-v="Família com crianças">Família com crianças</button><button type="button" class="opt" data-v="Estudante">Estudante</button><button type="button" class="opt" data-v="Procuro achados">Procuro achados</button><button type="button" class="opt" data-v="Só a espreitar">Só a espreitar</button></div></fieldset>
+    <fieldset><legend>O que costumas procurar? <small>Escolhe os que quiseres</small></legend><div class="opts" data-name="interesses"><button type="button" class="opt" data-v="Móveis">Móveis</button><button type="button" class="opt" data-v="Decoração">Decoração</button><button type="button" class="opt" data-v="Loiça e cozinha">Loiça e cozinha</button><button type="button" class="opt" data-v="Criança e bebé">Criança e bebé</button><button type="button" class="opt" data-v="Livros e discos">Livros e discos</button><button type="button" class="opt" data-v="Jardim e exterior">Jardim e exterior</button><button type="button" class="opt" data-v="Ferramentas e bricolage">Ferramentas e bricolage</button><button type="button" class="opt" data-v="Desporto e lazer">Desporto e lazer</button></div></fieldset>
+    <label>Procuras alguma coisa em concreto? <small>(opcional)</small><input name="procura" maxlength="80" placeholder="Ex.: uma cómoda baixa, uma cadeira de bebé"></label>
+    <div class="row2"><label>Como conheceste o GIRA?<select name="como" required><option value="">Escolhe</option><option>Instagram ou TikTok</option><option>Facebook</option><option>Google ou Maps</option><option>Alguém me disse</option><option>Ecocentro ou recolha</option><option>Já conhecia</option></select></label>
+    <label>Onde preferes os avisos?<select name="canal"><option>Email</option><option>WhatsApp (comunidade)</option><option>Não quero avisos</option></select></label></div>
+    <label class="chk"><input type="checkbox" name="news" checked> Quero a newsletter com o tema do sábado e os avisos das categorias que escolhi.</label>
+    <label class="chk"><input type="checkbox" name="rgpd" required> Aceito que a LIPOR guarde estes dados só para o GIRA. Posso alterá-los ou apagar a conta aqui, quando quiser.</label>
+    <div class="btns"><button class="cta" type="submit" id="cGo">Criar a minha conta</button></div>
+    <p class="note">Protótipo académico: as respostas ficam numa folha de cálculo do grupo, servem só para a demonstração e são apagadas no fim do semestre.</p>
+   </form>
+  </div>
+  <div id="cFeita" hidden>
+   <h2>Olá, <em id="cNome"></em>.</h2>
+   <div class="two cgrid">
+    <div>
+     <div class="ccard"><div class="ctop"><svg viewBox="0 0 553 417"><use href="#mark"/></svg><span>Cliente GIRA</span></div><div class="cnum" id="cNum"></div><div class="cqr" id="cQR" aria-label="QR com o número de cliente"></div><p>Mostra este QR na caixa da Venda de Garagem.</p></div>
+     <p class="note" id="cOnde"></p>
+    </div>
+    <div>
+     <h3>Passaporte GIRA</h3>
+     <p style="color:var(--soft)">Um carimbo por visita, na caixa. À quinta, tens 25 % de desconto numa compra.</p>
+     <div class="pass" id="cPass"></div>
+     <p class="pmsg" id="cPmsg"></p>
+     <div class="btns"><button class="cta ghost" type="button" id="cStamp">Simular um carimbo</button></div>
+     <p class="note">Na venda, é a equipa que carimba ao ler o QR. Aqui é só para experimentar.</p>
+     <h3 style="margin-top:26px">Os teus avisos</h3>
+     <div class="tags" id="cTags"></div>
+     <div class="btns"><button class="cta ghost" type="button" id="cEdit">Alterar dados</button><button class="cta ghost danger" type="button" id="cDel">Apagar a conta</button></div>
+    </div>
+   </div>
+  </div>
+  <div class="painel">
+   <h3>O que o GIRA fica a saber</h3>
+   <p style="color:var(--soft)">Só números, sem nomes nem contactos. É assim que se escolhe o tema de cada sábado e se faz uma newsletter para cada tipo de cliente.</p>
+   <div id="cResumo" class="resumo"><p class="note">A carregar…</p></div>
   </div>
  </div>
 </section>
@@ -1099,14 +1200,14 @@ $$('.quiz .row button').forEach(b=>b.addEventListener('click',()=>{if(qa.textCon
 showQ();
 
 // ---------- barra de baixo ----------
-const PG={inicio:1,ideias:1,chat:1,vendas:1,comunidade:1,visitar:1};
+const PG={inicio:1,ideias:1,chat:1,vendas:1,comunidade:1,visitar:1,conta:1};
 let lastPg=null;const logo=$('.top a svg');
 $$('[data-page]').forEach(x=>x.classList.add('pg'));
 const route=()=>{const h=(location.hash||'#inicio').slice(1);let pg=PG[h]?h:null,el=null;
  if(!pg){el=document.getElementById(h);const sec=el&&el.closest('[data-page]');pg=sec?sec.dataset.page:'inicio'}
  if(lastPg&&lastPg!==pg)replay(logo,'spin');lastPg=pg;
  $$('[data-page]').forEach(x=>x.hidden=x.dataset.page!==pg);
- $$('.tabs a,.top nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+pg));
+ $$('.tabs a,.top nav a,.top .acc').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+pg));
  if(el&&!PG[h])requestAnimationFrame(()=>el.scrollIntoView());else scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 const goPage=pg=>{if(location.hash!=='#'+pg)location.hash=pg;else route()};
@@ -1204,6 +1305,67 @@ if('IntersectionObserver' in window&&!RM.matches){
  $$(SEL).forEach(el=>{const sib=[...el.parentElement.children].filter(x=>x.matches(SEL));const i=Math.min(sib.indexOf(el),6);
   el.style.setProperty('--d',(i*70)+'ms');el.classList.add('rv');if(el.classList.contains('pin'))el.classList.add('fo');io.observe(el)});
 }
+
+// ---------- conta GIRA ----------
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const K='gira_conta',F=$('#cForm');
+const ld=()=>{try{return JSON.parse(localStorage.getItem(K)||'null')}catch(e){return null}};
+const sv=o=>{try{o?localStorage.setItem(K,JSON.stringify(o)):localStorage.removeItem(K)}catch(e){}};
+const api=async(o,ms=20000)=>{if(!GPROXY)throw new Error('sem servidor');const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms);
+ try{const r=await fetch(GPROXY,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),signal:ctl.signal});const j=await r.json();if(!j||j.error||!j.ok)throw new Error((j&&j.msg)||'erro');return j}finally{clearTimeout(t)}};
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let acc=ld(),editing=false,qrLib=null;
+$$('.opts').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;g.classList.remove('bad');
+ if(g.dataset.one)$$('.opt',g).forEach(x=>x.classList.toggle('on',x===b));else b.classList.toggle('on')}));
+const pick=n=>$$('.opts[data-name="'+n+'"] .opt.on',F).map(b=>b.dataset.v);
+const fill=a=>{F.nome.value=a.nome||'';F.email.value=a.email||'';F.concelho.value=a.concelho||'';F.procura.value=a.procura||'';F.como.value=a.como||'';F.canal.value=a.canal||'Email';F.news.checked=a.news!==false;F.rgpd.checked=true;
+ $$('.opt',F).forEach(b=>{const n=b.parentNode.dataset.name;b.classList.toggle('on',n==='perfil'?a.perfil===b.dataset.v:(a.interesses||[]).includes(b.dataset.v))})};
+const loadQR=()=>qrLib||(qrLib=new Promise((ok,no)=>{if(window.qrcode)return ok(window.qrcode);const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';s.onload=()=>ok(window.qrcode);s.onerror=no;document.head.appendChild(s)}));
+const drawQR=async n=>{const el=$('#cQR');el.textContent='';try{const q=(await loadQR())(0,'M');q.addData(n);q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){el.innerHTML='<p style="color:var(--ink);font-weight:600;margin:0">'+esc(n)+'</p>'}};
+const MARK='<svg viewBox="0 0 553 417"><use href="#mark"/></svg>';
+const drawPass=()=>{const c=acc.carimbos||0;$('#cPass').innerHTML=[1,2,3,4,5].map(i=>i<=c?'<i class="on">'+MARK+'</i>':i===5?'<i class="last">25 %<br>desc.</i>':'<i>'+i+'</i>').join('');
+ $('#cPmsg').textContent=c>=5?'Tens 25 % de desconto numa compra. Mostra o cartão na caixa.':c?'Faltam '+(5-c)+(5-c===1?' visita':' visitas')+' para o desconto.':'Ainda sem carimbos. O primeiro é na próxima visita.';
+ $('#cStamp').textContent=c>=5?'Simular o uso do desconto':'Simular um carimbo'};
+const show=()=>{const has=!!acc&&!editing;$('#cNova').hidden=has;$('#cFeita').hidden=!has;$('#accN').textContent=acc?acc.numero:'Conta';
+ $('#cGo').textContent=editing?'Guardar alterações':'Criar a minha conta';
+ if(!has)return;$('#cNome').textContent=acc.nome;$('#cNum').textContent=acc.numero;drawQR(acc.numero);drawPass();
+ const t=[acc.perfil].concat(acc.interesses||[]).filter(Boolean);if(acc.procura)t.push('Procuro: '+acc.procura);
+ $('#cTags').innerHTML=t.map(x=>'<span>'+esc(x)+'</span>').join('')+'<span>'+esc(acc.news===false||acc.canal==='Não quero avisos'?'Sem avisos':'Avisos por '+(acc.canal||'Email').replace(' (comunidade)',''))+'</span>';
+ $('#cOnde').textContent=acc.local?'Guardado só neste telemóvel: não foi possível ligar ao servidor do GIRA.':'Registado no GIRA. Neste telemóvel ficas com a sessão iniciada.'};
+F.addEventListener('submit',async e=>{e.preventDefault();let ok=true;
+ const need=(el,c)=>{el.classList.toggle('bad',!c);if(!c&&ok){ok=false;el.scrollIntoView({block:'center',behavior:'smooth'})}};
+ need(F.nome,F.nome.value.trim());need(F.email,!F.email.value||F.email.checkValidity());need(F.concelho,F.concelho.value);
+ const pf=pick('perfil'),it=pick('interesses');need($('.opts[data-name="perfil"]',F),pf.length);need(F.como,F.como.value);need(F.rgpd.parentNode,F.rgpd.checked);
+ if(!ok){toast('Falta preencher o que está a vermelho');return}
+ const d={nome:F.nome.value.trim(),email:F.email.value.trim(),concelho:F.concelho.value,perfil:pf[0],interesses:it,procura:F.procura.value.trim(),como:F.como.value,canal:F.canal.value,news:F.news.checked};
+ const b=$('#cGo');b.disabled=true;b.textContent=editing?'A guardar…':'A criar a conta…';
+ try{if(editing&&acc&&!acc.local){await api({acao:'atualizar',numero:acc.numero,token:acc.token,dados:d});acc=Object.assign(acc,d)}
+  else if(editing&&acc){acc=Object.assign(acc,d)}
+  else{try{const j=await api({acao:'registo',dados:d});acc=Object.assign(d,{numero:j.numero,token:j.token,carimbos:0})}
+   catch(x){console.warn('conta só local',x);acc=Object.assign(d,{numero:'GIRA-L'+String(Math.floor(Math.random()*90000)+10000),carimbos:0,local:true})}
+   burst(b)}
+  sv(acc);editing=false;show();scrollTo(0,0);toast(acc.local?'Conta guardada neste telemóvel':'Conta GIRA criada: '+acc.numero);resumo()}
+ catch(x){toast('Não foi possível guardar. Tenta outra vez.')}finally{b.disabled=false;show()}});
+$$('input,select',F).forEach(x=>x.addEventListener('input',()=>x.classList.remove('bad')));
+F.rgpd.addEventListener('change',()=>F.rgpd.parentNode.classList.remove('bad'));
+$('#cStamp').addEventListener('click',e=>{acc.carimbos=(acc.carimbos||0)>=5?0:(acc.carimbos||0)+1;sv(acc);drawPass();if(acc.carimbos===5)burst(e.currentTarget);
+ if(!acc.local)api({acao:'carimbo',numero:acc.numero,token:acc.token,carimbos:acc.carimbos}).catch(()=>{})});
+$('#cEdit').addEventListener('click',()=>{editing=true;fill(acc);show();scrollTo(0,0)});
+let delArm=0;$('#cDel').addEventListener('click',async e=>{const b=e.currentTarget;
+ if(Date.now()-delArm>4000){delArm=Date.now();b.textContent='Toca outra vez para apagar';setTimeout(()=>{b.textContent='Apagar a conta'},4000);return}
+ b.disabled=true;try{if(!acc.local)await api({acao:'apagar',numero:acc.numero,token:acc.token})}catch(x){}
+ acc=null;sv(null);F.reset();$$('.opt',F).forEach(x=>x.classList.remove('on'));b.disabled=false;b.textContent='Apagar a conta';show();scrollTo(0,0);toast('Conta apagada');resumo()});
+const bars=(t,o,tot)=>{const e=Object.entries(o||{}).sort((a,b)=>b[1]-a[1]).slice(0,6);if(!e.length)return'';const m=e[0][1];
+ return'<div><h4>'+t+'</h4>'+e.map(([k,v])=>'<div class="bar"><span>'+esc(k)+'</span><em>'+Math.round(100*v/tot)+'%</em><div><b style="width:'+(100*v/m)+'%"></b></div></div>').join('')+'</div>'};
+const resumo=async()=>{const el=$('#cResumo');try{const j=await api({acao:'resumo'});const n=j.total||0;
+ if(!n){el.innerHTML='<p class="note">Ainda não há contas criadas. A primeira pode ser a tua.</p>';return}
+ el.innerHTML='<p class="tot">'+n+(n===1?' cliente registado':' clientes registados')+'</p>'+bars('O que os traz',j.perfil,n)+bars('O que procuram',j.interesses,n)+bars('Como conheceram o GIRA',j.como,n)}
+ catch(x){el.innerHTML='<p class="note">O resumo aparece quando o site estiver ligado ao servidor do GIRA.</p>'}};
+let rz=0;addEventListener('hashchange',()=>{if(location.hash==='#conta'&&Date.now()-rz>30000){rz=Date.now();resumo()}});
+if(location.hash==='#conta'){rz=Date.now();resumo()}
+show();
+})();
 }
 </script>
 </body>
